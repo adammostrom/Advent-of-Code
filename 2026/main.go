@@ -10,6 +10,8 @@ import (
 func main() {
 	numbers := readInput("input_example.txt")
 	fmt.Printf("numbers: %v\n", numbers)
+	we := FindLargest(numbers)
+	fmt.Printf("we: %v\n", we)
 }
 
 // Analyze your list of IDs. What do you get if you multiply together the three IDs which appear most often?
@@ -20,6 +22,40 @@ type Tuple struct {
 	count  int
 }
 
+func FindElementIndex(tcount int, list *[]Tuple) int {
+
+	if list == nil {
+		return 0
+	}
+
+	s := *list
+	if len(s) == 0 {
+		return 0
+	}
+
+	for i, n := range s {
+		if tcount > n.count {
+			continue
+		}
+		if tcount <= n.count {
+			return i
+		}
+	}
+	return len(*list)
+}
+
+func AddElement(tuple Tuple, list *[]Tuple) {
+
+	index := FindElementIndex(tuple.count, list)
+	result := make([]Tuple, 0, len((*list))+1)
+
+	result = append(result, (*list)[:index]...)
+	result = append(result, tuple)
+	result = append(result, (*list)[index:]...)
+
+	*list = result
+}
+
 func FindLargest(numbers []int) []int {
 
 	nfreq := make(map[int]int, 0)
@@ -28,11 +64,18 @@ func FindLargest(numbers []int) []int {
 		nfreq[n]++
 	}
 
-	var sorted []Tuple
+	sorted := &[]Tuple{}
 
+	fmt.Printf("nfreq: %v\n", nfreq)
 	for key, val := range nfreq {
-		sorted = append(sorted, Tuple{number: key, count: val})
+		tuple := Tuple{number: key, count: val}
+		fmt.Printf("tuple: %v\n", tuple)
+		AddElement(tuple, sorted)
+		fmt.Printf("sorted: %v\n", sorted)
+
 	}
+
+	return []int{}
 }
 
 // Read integers from input file
