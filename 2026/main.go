@@ -60,11 +60,11 @@ func FindLargest(numbers []int) []int {
 
 	nfreq := make(map[int]int, 0)
 
+	sorted := &[]Tuple{}
+
 	for _, n := range numbers {
 		nfreq[n]++
 	}
-
-	sorted := &[]Tuple{}
 
 	fmt.Printf("nfreq: %v\n", nfreq)
 	for key, val := range nfreq {
@@ -75,7 +75,38 @@ func FindLargest(numbers []int) []int {
 
 	}
 
-	return []int{}
+	// Get the 3 most common values from the list
+
+	return sorted
+}
+
+func GetNMostCommon(n int, tlist *[]Tuple) []int {
+
+	commons := make([]int, 0, n)
+
+	size := len(*tlist)
+
+	if n <= 0 {
+		return commons
+	}
+
+	if size <= 0 {
+		return commons
+	}
+
+	if n >= size {
+		commons = make([]int, size)
+	}
+
+	for i := size - 1; i > n; i-- {
+		commons = append(commons, (*tlist)[i].number)
+	}
+	if n >= size {
+		for _, t := range *tlist {
+			commons = append(commons, t.number)
+		}
+		return commons
+	}
 }
 
 // Read integers from input file
