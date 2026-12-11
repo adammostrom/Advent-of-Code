@@ -10,8 +10,8 @@ import (
 func main() {
 	numbers := readInput("input_example.txt")
 	fmt.Printf("numbers: %v\n", numbers)
-	we := FindLargest(numbers)
-	fmt.Printf("we: %v\n", we)
+	tuples := GetOccurences(numbers)
+	fmt.Printf("tuples: %v\n", tuples)
 }
 
 // Analyze your list of IDs. What do you get if you multiply together the three IDs which appear most often?
@@ -20,6 +20,10 @@ func main() {
 type Tuple struct {
 	number int
 	count  int
+}
+
+func (t *Tuple) sort() {
+
 }
 
 func FindElementIndex(tcount int, list *[]Tuple) int {
@@ -56,30 +60,25 @@ func AddElement(tuple Tuple, list *[]Tuple) {
 	*list = result
 }
 
-func FindLargest(numbers []int) []int {
+// Takes all numbers from input, parse values to a map to count occurences, then returns a list of tuples
+func GetOccurences(numbers []int) []Tuple {
 
 	nfreq := make(map[int]int, 0)
 
-	sorted := &[]Tuple{}
+	sorted := []Tuple{}
 
 	for _, n := range numbers {
 		nfreq[n]++
 	}
-
-	fmt.Printf("nfreq: %v\n", nfreq)
 	for key, val := range nfreq {
 		tuple := Tuple{number: key, count: val}
-		fmt.Printf("tuple: %v\n", tuple)
-		AddElement(tuple, sorted)
-		fmt.Printf("sorted: %v\n", sorted)
-
+		sorted = append(sorted, tuple)
 	}
-
-	// Get the 3 most common values from the list
 
 	return sorted
 }
 
+/*
 func GetNMostCommon(n int, tlist *[]Tuple) []int {
 
 	commons := make([]int, 0, n)
@@ -107,7 +106,7 @@ func GetNMostCommon(n int, tlist *[]Tuple) []int {
 		}
 		return commons
 	}
-}
+} */
 
 // Read integers from input file
 func readInput(filename string) []int {
