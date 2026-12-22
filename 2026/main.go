@@ -8,13 +8,25 @@ import (
 )
 
 func main() {
-	numbers := readInput("input_example.txt")
-	fmt.Printf("numbers: %v\n", numbers)
+
+	if len(os.Args) < 2 {
+		fmt.Println("Expected argument: ./program input_file.txt")
+		return
+	}
+
+	file := os.Args[1]
+
+	numbers := readInput(file)
 
 	tuples := GetOccurence(numbers)
 
 	sortAsc(&tuples)
-	fmt.Printf("tuples: %v\n", tuples)
+
+	//reverse(&tuples)
+
+	result := multiply(3, &tuples)
+
+	fmt.Printf("result: %v\n", result)
 
 }
 
@@ -47,6 +59,41 @@ func sortAsc(tuples *[]Tuple) {
 		arr[j+1] = key
 
 	}
+}
+
+func reverse(tuples *[]Tuple) {
+
+	if tuples == nil {
+		return
+	}
+
+	s := *tuples
+	if len(s) == 0 {
+		return
+	}
+
+	for i, j := 0, len(s)-1; i < j; i, j = i+1, j-1 {
+		(*tuples)[i], (*tuples)[j] = (*tuples)[j], (*tuples)[i]
+	}
+}
+
+// Multiply the first n elements
+func multiply(n int, tuples *[]Tuple) int {
+
+	size := len(*tuples)
+	if size <= 0 {
+		fmt.Printf("Empty list")
+		return 0
+	}
+	if size < n {
+		fmt.Printf("Multiplying factor larger than amount of tuples in list\n")
+		return 0
+	}
+	var result int = 1
+	for i := 0; i < n; i++ {
+		result *= (*tuples)[i].number
+	}
+	return result
 }
 
 func FindElementIndex(tcount int, list *[]Tuple) int {
